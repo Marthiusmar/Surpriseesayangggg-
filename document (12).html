@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>For You 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #ffd6e8, #ffeaf4);
+  font-family: 'Quicksand', sans-serif;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  width: 92%;
+  max-width: 360px;
+  padding: 26px 20px 32px;
+  border-radius: 26px;
+  text-align: center;
+  box-shadow: 0 18px 45px rgba(0,0,0,0.18);
+  animation: popIn .6s ease;
+  position: relative;
+}
+
+@keyframes popIn {
+  from { transform: scale(.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+h1 {
+  color: #c2185b;
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+p {
+  font-size: 16px;
+  color: #555;
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+.buttons {
+  position: relative;
+  height: 130px;
+}
+
+button {
+  font-size: 17px;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 999px;
+  color: #fff;
+  cursor: pointer;
+  position: absolute;
+  transition: transform .25s ease;
+  touch-action: manipulation;
+  min-width: 110px;
+}
+
+.yes {
+  background: #8b5a2b;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+}
+
+.no {
+  background: #e53935;
+  top: 8px;
+  left: 15%;
+}
+
+.photo {
+  width: 100%;
+  border-radius: 18px;
+  margin-top: 18px;
+  animation: fadeSlide .7s ease forwards;
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Reduce motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Romantic Background Music -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5c8b6e0d1f.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="card">
+  <h1>Hai Sayang 💖</h1>
+  <p>Kamu masih sayang aku kan? 🥺</p>
+
+  <div class="buttons">
+    <button class="yes" onclick="yesClick()">Yes 💕</button>
+    <button class="no" id="noBtn">No 💔</button>
+  </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const card = document.getElementById("card");
+const music = document.getElementById("bgMusic");
+
+/* Move NO button on tap */
+noBtn.addEventListener("touchstart", moveNo, { passive: true });
+noBtn.addEventListener("click", moveNo);
+
+function moveNo() {
+  const cardBox = card.getBoundingClientRect();
+  const btnBox = noBtn.getBoundingClientRect();
+
+  const maxX = cardBox.width - btnBox.width - 20;
+  const maxY = cardBox.height - btnBox.height - 20;
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+
+  if (navigator.vibrate) navigator.vibrate(25);
+}
+
+/* YES button */
+function yesClick() {
+  music.volume = 0.5;
+  music.muted = false;
+  music.play().catch(() => {});
+
+  card.innerHTML = `
+    <h1>YAY 💘</h1>
+    <p>
+      Happy 1 year & 3 months sayang 🥰<br>
+      Thank you for loving me,<br>
+      staying with me,<br>
+      and choosing me every day 💞<br><br>
+      I love you always ❤️
+    </p>
+    <img src="https://image2url.com/r2/default/images/1772298734836-8b2d0736-4bb1-4c1f-aac5-0d04f6a340b5.jpg"
+         class="photo"
+         alt="Our memory">
+  `;
+
+  hearts();
+}
+
+/* Floating hearts */
+function hearts() {
+  for (let i = 0; i < 18; i++) {
+    const h = document.createElement("span");
+    h.textContent = "💖";
+    h.style.position = "fixed";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.bottom = "-10vh";
+    h.style.fontSize = Math.random() * 14 + 18 + "px";
+    h.style.animation = "floatUp 3s ease-out forwards";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 3000);
+  }
+}
+
+/* Heart animation */
+const style = document.createElement("style");
+style.innerHTML = `
+@keyframes floatUp {
+  to {
+    transform: translateY(-120vh);
+    opacity: 0;
+  }
+}`;
+document.head.appendChild(style);
+</script>
+
+</body>
+</html>
